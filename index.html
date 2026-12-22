@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Beef Stew</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --ink: #241d18;
+      --muted: #66594f;
+      --accent: #9c3d23;
+      --accent-soft: #f5e6e0;
+      --border: #e6ddd2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(36, 29, 24, 0.06);
+    }
+
+    header {
+      padding: 2.5rem 2.25rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #fdfaf6 0%, #ffffff 100%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 60ch;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      padding: 1.25rem 2.25rem;
+      background: #fcf9f5;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .meta-value {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .content {
+      padding: 2.25rem;
+      display: grid;
+      gap: 2.25rem;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul.ingredients {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    ul.ingredients li {
+      position: relative;
+      padding-left: 1.35rem;
+    }
+
+    ul.ingredients li::before {
+      content: "•";
+      position: absolute;
+      left: 0.25rem;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    ol.steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    ol.steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    ol.steps li::before {
+      content: counter(step);
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-top: 0.1rem;
+    }
+
+    .step-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .tip {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 1.1rem 1.35rem;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .tip-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    @media (max-width: 600px) {
+      header, .meta, .content {
+        padding-left: 1.35rem;
+        padding-right: 1.35rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="container">
+    <header>
+      <span class="eyebrow">Comfort Classic</span>
+      <h1>Classic Beef Stew</h1>
+      <p class="subtitle">
+        Tender chunks of marbled steak simmered in a rich, savory broth with sweet carrots, hearty potatoes, and aromatic thyme.
+      </p>
+    </header>
+
+    <section class="meta" aria-label="Recipe overview">
+      <div class="meta-item">
+        <span class="meta-label">Prep Time</span>
+        <span class="meta-value">20 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Cook Time</span>
+        <span class="meta-value">1 hr 30 mins</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Servings</span>
+        <span class="meta-value">4 servings</span>
+      </div>
+    </section>
+
+    <main class="content">
+      <section>
+        <h2>Ingredients</h2>
+        <ul class="ingredients">
+          <li>1.5 to 2 lb (700–900 g) Denver or flat iron steak, cut into bite-sized chunks</li>
+          <li>3 medium potatoes, peeled and cubed</li>
+          <li>3 medium carrots, peeled and sliced</li>
+          <li>1 medium onion, chopped</li>
+          <li>3 cloves garlic, minced</li>
+          <li>3 cups (720 ml) beef broth</li>
+          <li>2 tbsp tomato paste</li>
+          <li>1 tbsp Worcestershire sauce</li>
+          <li>1 tsp dried thyme (or 2 tsp fresh thyme leaves)</li>
+          <li>2 tbsp all-purpose flour</li>
+          <li>1 to 2 tbsp neutral cooking oil (for browning)</li>
+          <li>Salt and freshly ground black pepper, to taste</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Directions</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <span class="step-title">Prep the beef and vegetables</span>
+              Pat the steak dry with paper towels, cut into uniform 1.5-inch bite-sized chunks, and season generously with salt and pepper. Cube the potatoes, slice the carrots, chop the onion, and mince the garlic.
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="step-title">Brown the beef</span>
+              Heat 1–2 tbsp oil in a large heavy pot over medium-high heat. Sear the beef in batches so it does not crowd the pan, browning on 2–3 sides (about 4–6 minutes per batch). Transfer beef to a plate.
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="step-title">Sauté aromatics</span>
+              Lower heat to medium. Add the chopped onion and cook for 4–5 minutes until softened, scraping up browned bits from the bottom. Stir in the minced garlic and cook for 30–60 seconds until fragrant.
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="step-title">Bloom tomato paste and flour</span>
+              Stir in the tomato paste and cook for 1 minute to deepen its flavor. Sprinkle the 2 tbsp flour over the mixture and stir continuously for 1–2 minutes to cook out the raw flour taste.
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="step-title">Deglaze and build the broth</span>
+              Slowly pour in the beef broth while stirring to prevent lumps, then add the Worcestershire sauce and thyme. Return the browned beef and any accumulated juices to the pot.
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="step-title">Add potatoes and carrots</span>
+              Stir in the cubed potatoes and sliced carrots so they are mostly submerged in the liquid.
+            </div>
+          </li>
+          <li>
+            <div>
+              <span class="step-title">Simmer until tender</span>
+              Bring to a gentle boil, then reduce heat to low, cover partially or keep at a soft simmer, and cook for 1 to 1.5 hours until the beef is fork-tender, the vegetables are soft, and the broth has thickened. Taste and adjust salt and pepper before serving.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <aside class="tip">
+        <div class="tip-title">Chef’s Tip</div>
+        <p>
+          Denver steak is particularly great for stew because of its rich marbling, which melts during slow simmering to keep the beef juicy and flavorful.
+        </p>
+      </aside>
+    </main>
+  </article>
+</body>
+</html>
